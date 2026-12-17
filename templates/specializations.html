@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<main class="container my-5"><div class="section-heading"><span>Medical care</span><h2>Specializations</h2></div>
+<div class="row g-4">{% for spec in specializations %}<div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><h4>{{ spec.specialization_name }}</h4><p>{{ spec.description }}</p><a class="btn btn-primary" href="{{ url_for('patient.doctors', specialization=spec.specialization_name) }}">View doctors</a></div></div></div>{% endfor %}</div></main>{% endblock %}

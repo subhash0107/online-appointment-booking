@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Find Doctors{% endblock %}
+{% block content %}
+<main class="container my-5"><div class="section-heading"><span>Doctor directory</span><h2>Find the right specialist</h2></div>
+<form class="search-panel mb-4" method="get"><div class="row g-2">
+<div class="col-md-2"><input class="form-control" name="name" value="{{ request.args.get('name','') }}" placeholder="Name"></div>
+<div class="col-md-2"><select class="form-control" name="specialization"><option value="">Specialization</option>{% for s in specializations %}<option {{ 'selected' if request.args.get('specialization')==s.specialization_name }}>{{ s.specialization_name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" name="hospital" value="{{ request.args.get('hospital','') }}" placeholder="Hospital"></div>
+<div class="col-md-2"><input class="form-control" name="location" value="{{ request.args.get('location','') }}" placeholder="City"></div>
+<div class="col-md-2"><input class="form-control" name="fee" value="{{ request.args.get('fee','') }}" type="number" placeholder="Max fee"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div></div></form>
+<div class="row g-4">{% for doctor in doctors_page.items %}
+<div class="col-md-6 col-lg-4"><div class="card doctor-card h-100"><img src="{{ doctor.profile_image or 'https://placehold.co/400x400/e8f4ff/007bff?text=Doctor' }}" class="card-img-top" alt="Demo doctor">
+<div class="card-body"><span class="badge bg-info-subtle text-info">{{ doctor.specialization.specialization_name }}</span><h5 class="mt-2">{{ doctor.user.full_name }}</h5><p>{{ doctor.qualification }} • {{ doctor.experience }} years</p><p class="mb-1">{{ doctor.hospital_name }}</p><p>{{ doctor.location }}</p><div class="d-flex justify-content-between"><strong>₹{{ doctor.consultation_fee }}</strong><div><a class="btn btn-sm btn-outline-primary" href="{{ url_for('patient.doctor_profile', doctor_id=doctor.id) }}">Profile</a> <a class="btn btn-sm btn-primary" href="{{ url_for('patient.book', doctor_id=doctor.id) }}">Book</a></div></div></div></div></div>
+{% else %}<div class="col-12"><div class="alert alert-warning">No matching doctors found.</div></div>{% endfor %}</div>
+{% if doctors_page.pages > 1 %}<nav class="mt-4"><ul class="pagination justify-content-center">{% for p in range(1, doctors_page.pages+1) %}<li class="page-item {{ 'active' if p==doctors_page.page }}"><a class="page-link" href="{{ url_for('patient.doctors', page=p, name=request.args.get('name',''), specialization=request.args.get('specialization',''), hospital=request.args.get('hospital',''), location=request.args.get('location',''), fee=request.args.get('fee','')) }}">{{ p }}</a></li>{% endfor %}</ul></nav>{% endif %}
+</main>{% endblock %}
